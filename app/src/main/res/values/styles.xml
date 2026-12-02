@@ -39,11 +39,13 @@
         <item name="android:textColor">@color/nav_item_color</item>
         <item name="android:textSize">@dimen/text_size_12sp</item>
     </style>
+
     <style name="bar_icon">
         <item name="android:layout_width">@dimen/padding_24dp</item>
         <item name="android:layout_height">@dimen/padding_24dp</item>
         <item name="android:tint">@color/nav_item_color</item>
     </style>
+
     <style name="bar_linear">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -51,12 +53,14 @@
         <item name="android:gravity">center</item>
         <item name="android:orientation">vertical</item>
     </style>
+
     <style name="BackButtonStyle">
         <item name="android:layout_width">@dimen/dimens_48dp</item>
         <item name="android:layout_height">@dimen/dimens_48dp</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="tint">?attr/colorOnPrimary</item>
     </style>
+
     <style name="search_text_view">
         <item name="android:textColor">?attr/colorOnPrimary</item>
         <item name="android:textSize">@dimen/text_size_19sp</item>

@@ -20,56 +20,60 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class SearchActivity : AppCompatActivity() {
+
     private lateinit var recyclerView: RecyclerView
     private lateinit var nothingFoundPlaceholder: View
     private lateinit var connectionErrorPlaceholder: View
     private lateinit var refreshButton: Button
     private val tracks = mutableListOf<Track>()
     private lateinit var adapter: TrackAdapter
-    fun searchTracks(query: String){NetworkClient.api.search(query).enqueue(object :
-        Callback<TrackResponse> {
-        override fun onResponse(
-            call: Call<TrackResponse>,
-            response: Response<TrackResponse>
-        ) {
-            if (response.isSuccessful) {
-                val results = response.body()?.results
-                if (!results.isNullOrEmpty()) {
-                    tracks.clear()
-                    recyclerView.visibility = View.VISIBLE
-                    nothingFoundPlaceholder.visibility = View.GONE
-                    connectionErrorPlaceholder.visibility = View.GONE
-                    tracks.addAll(results)
-                    adapter.notifyDataSetChanged()
-
-                } else {
-                    recyclerView.visibility = View.GONE
-                    tracks.clear()
-                    nothingFoundPlaceholder.visibility = View.VISIBLE
-                    connectionErrorPlaceholder.visibility = View.GONE
-                    adapter.notifyDataSetChanged()
-                }
-            } else {
-                connectionErrorPlaceholder.visibility = View.VISIBLE
-                nothingFoundPlaceholder.visibility = View.GONE
-                tracks.clear()
-                recyclerView.visibility = View.GONE
-                adapter.notifyDataSetChanged()
-            }//в этот else можно попасть только при ответе 403 и 500, но его надо обязательно прописать, иначе экран останется пустым
-        }
-
-        override fun onFailure(call: Call<TrackResponse>, t: Throwable) {
-            connectionErrorPlaceholder.visibility = View.VISIBLE
-            nothingFoundPlaceholder.visibility = View.GONE
-            tracks.clear()
-            recyclerView.visibility = View.GONE
-            adapter.notifyDataSetChanged()
-        }
-    })
+    fun showError() {
+        connectionErrorPlaceholder.visibility = View.VISIBLE
+        nothingFoundPlaceholder.visibility = View.GONE
+        tracks.clear()
+        recyclerView.visibility = View.GONE
+        adapter.notifyDataSetChanged()
     }
+
+    fun searchTracks(query: String) {
+        NetworkClient.api.search(query).enqueue(object :
+            Callback<TrackResponse> {
+            override fun onResponse(
+                call: Call<TrackResponse>,
+                response: Response<TrackResponse>
+            ) {
+                if (response.isSuccessful) {
+                    val results = response.body()?.results
+                    if (!results.isNullOrEmpty()) {
+                        tracks.clear()
+                        recyclerView.visibility = View.VISIBLE
+                        nothingFoundPlaceholder.visibility = View.GONE
+                        connectionErrorPlaceholder.visibility = View.GONE
+                        tracks.addAll(results)
+                        adapter.notifyDataSetChanged()
+
+                    } else {
+                        recyclerView.visibility = View.GONE
+                        tracks.clear()
+                        nothingFoundPlaceholder.visibility = View.VISIBLE
+                        connectionErrorPlaceholder.visibility = View.GONE
+                        adapter.notifyDataSetChanged()
+                    }
+                } else {
+                    showError()
+                }//в этот else можно попасть только при ответе 403 и 500, но его надо обязательно прописать, иначе экран останется пустым
+            }
+
+            override fun onFailure(call: Call<TrackResponse>, t: Throwable) {
+                showError()
+            }
+        })
+    }
+
     private var searchText: String = ""
 
-    override fun onCreate(savedInstanceState: Bundle?) {super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_search)
         recyclerView = findViewById<RecyclerView>(R.id.tracksRecyclerView)
@@ -112,9 +116,10 @@ class SearchActivity : AppCompatActivity() {
             false
         }
 
-refreshButton.setOnClickListener {
-    searchTracks(editText.text.toString())
-    connectionErrorPlaceholder.visibility = View.GONE}
+        refreshButton.setOnClickListener {
+            searchTracks(editText.text.toString())
+            connectionErrorPlaceholder.visibility = View.GONE
+        }
         clearButton.setOnClickListener {
             tracks.clear()
             adapter.notifyDataSetChanged()
@@ -122,7 +127,8 @@ refreshButton.setOnClickListener {
             connectionErrorPlaceholder.visibility = View.GONE
             nothingFoundPlaceholder.visibility = View.GONE
             editText.text.clear()
-            val inputMethodManager = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            val inputMethodManager =
+                getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             inputMethodManager.hideSoftInputFromWindow(editText.windowToken, 0)
         }
     }
