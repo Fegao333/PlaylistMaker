@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+
 class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setContentView(R.layout.activity_settings)
@@ -34,9 +35,9 @@ class SettingsActivity : AppCompatActivity() {
         }
         val shareButton = findViewById<Button>(R.id.share_button)
         shareButton.setOnClickListener {
-            val shareIntent = Intent(Intent.ACTION_SEND).apply{
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT,getString(R.string.share_app_text))
+                putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text))
             }
             startActivity(shareIntent)
         }

@@ -14,9 +14,9 @@
         android:paddingBottom="12dp">
 
         <ImageButton
-            style="@style/BackButtonStyle"
             android:id="@+id/backSearch"
-            android:src="@drawable/back_ic"/>
+            style="@style/BackButtonStyle"
+            android:src="@drawable/back_ic" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -25,7 +25,7 @@
             android:fontFamily="@font/ys_display_medium"
             android:text="@string/app_search"
             android:textColor="?attr/colorOnPrimary"
-            android:textSize="@dimen/text_size_22sp"/>
+            android:textSize="@dimen/text_size_22sp" />
     </LinearLayout>
 
     <FrameLayout
@@ -47,12 +47,12 @@
             android:drawableTint="?attr/icon_color"
             android:fontFamily="@font/ys_display_medium"
             android:hint="@string/app_search"
+            android:imeOptions="actionDone"
             android:paddingStart="@dimen/padding_12dp_primary"
             android:paddingEnd="40dp"
+            android:singleLine="true"
             android:textColorHint="?attr/icon_color"
-            android:textSize="@dimen/text_size_16sp"
-            android:imeOptions="actionDone"
-            android:singleLine="true"/>
+            android:textSize="@dimen/text_size_16sp" />
 
         <ImageView
             android:id="@+id/clearIcon"
@@ -64,24 +64,26 @@
             android:visibility="invisible"
             app:tint="?attr/icon_color" />
     </FrameLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/tracksRecyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
+
     <LinearLayout
-        android:paddingHorizontal="24dp"
         android:id="@+id/nothingFoundPlaceholder"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:layout_gravity="center"
         android:gravity="center_horizontal"
-        android:visibility="gone"
-        >
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:visibility="gone">
+
         <ImageView
-            android:layout_marginTop="@dimen/dimen_102dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_102dp"
             android:src="@drawable/ic_nothing_found" />
 
         <TextView
@@ -91,25 +93,24 @@
 
 
     <LinearLayout
-        android:paddingHorizontal="24dp"
         android:id="@+id/connectionErrorPlaceholder"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:visibility="gone"
-        >
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:visibility="gone">
 
         <ImageView
-            android:layout_marginTop="@dimen/dimen_102dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_102dp"
             android:src="@drawable/ic_connection_error" />
+
         <TextView
             style="@style/search_text_view"
-            android:text="@string/network_trouble"
-            />
+            android:text="@string/network_trouble" />
 
         <TextView
             style="@style/search_text_view"
@@ -119,11 +120,11 @@
             android:id="@+id/refreshButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/padding_24dp"
+            android:backgroundTint="?attr/colorOnPrimary"
             android:text="@string/update"
             android:textAllCaps="false"
-            app:cornerRadius="@dimen/radius_64dp"
             android:textColor="?attr/colorPrimary"
-            android:backgroundTint="?attr/colorOnPrimary"
-            android:layout_marginTop="@dimen/padding_24dp"/>
+            app:cornerRadius="@dimen/radius_64dp" />
     </LinearLayout>
-    </LinearLayout>
+</LinearLayout>
