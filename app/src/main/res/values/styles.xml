@@ -57,4 +57,12 @@
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="tint">?attr/colorOnPrimary</item>
     </style>
+    <style name="search_text_view">
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="android:textSize">@dimen/text_size_19sp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/padding_24dp</item>
+        <item name="android:textAlignment">center</item>
+    </style>
 </resources>
