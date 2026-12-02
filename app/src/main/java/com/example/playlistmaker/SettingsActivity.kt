@@ -31,7 +31,7 @@ class SettingsActivity : AppCompatActivity() {
                 putExtra(Intent.EXTRA_TEXT, getString(R.string.support_mail_body))
             }
             startActivity(Intent.createChooser(emailIntent, getString(R.string.send_mail)))
-        }//AI Assistant, я пытался сам написать эту часть, но почему-то у меня не хотел метод putExtra() передавать сообщения, сет он клик, каким он был изначально, я оставил в файле README
+        }
         val shareButton = findViewById<Button>(R.id.share_button)
         shareButton.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND).apply{
