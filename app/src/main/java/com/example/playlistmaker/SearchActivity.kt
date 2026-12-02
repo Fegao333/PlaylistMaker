@@ -46,10 +46,12 @@ class SearchActivity : AppCompatActivity() {
                     recyclerView.visibility = View.GONE
                     tracks.clear()
                     nothingFoundPlaceholder.visibility = View.VISIBLE
+                    connectionErrorPlaceholder.visibility = View.GONE
                     adapter.notifyDataSetChanged()
                 }
             } else {
                 connectionErrorPlaceholder.visibility = View.VISIBLE
+                nothingFoundPlaceholder.visibility = View.GONE
                 tracks.clear()
                 recyclerView.visibility = View.GONE
                 adapter.notifyDataSetChanged()
@@ -58,6 +60,7 @@ class SearchActivity : AppCompatActivity() {
 
         override fun onFailure(call: Call<TrackResponse>, t: Throwable) {
             connectionErrorPlaceholder.visibility = View.VISIBLE
+            nothingFoundPlaceholder.visibility = View.GONE
             tracks.clear()
             recyclerView.visibility = View.GONE
             adapter.notifyDataSetChanged()
