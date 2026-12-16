@@ -17,25 +17,25 @@
         android:paddingBottom="16dp">
 
         <ImageButton
-        style="@style/BackButtonStyle"
             android:id="@+id/backSetting"
-            android:src="@drawable/back_ic"/>
+            style="@style/BackButtonStyle"
+            android:src="@drawable/back_ic" />
 
         <TextView
-android:fontFamily="@font/ys_display_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/ys_display_medium"
             android:text="@string/app_settings"
+            android:textColor="?attr/colorOnPrimary"
             android:textSize="@dimen/text_size_22sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorOnPrimary"/>
+            android:textStyle="bold" />
     </LinearLayout>
 
     <Switch
-        android:fontFamily="@font/ys_display_regular"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/ys_display_regular"
         android:minHeight="@dimen/min_height"
         android:padding="@dimen/padding_rad"
         android:text="@string/night"
