@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
@@ -20,13 +21,20 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class SearchActivity : AppCompatActivity() {
-
+    private lateinit var searchHistory: SearchHistory
+    private lateinit var historyTracksRecyclerView: RecyclerView
+    private lateinit var historyAdapter: TrackAdapter
     private lateinit var recyclerView: RecyclerView
     private lateinit var nothingFoundPlaceholder: View
     private lateinit var connectionErrorPlaceholder: View
     private lateinit var refreshButton: Button
+    private lateinit var editText: EditText
+
+    private lateinit var linearLayoutHistory: LinearLayout
     private val tracks = mutableListOf<Track>()
     private lateinit var adapter: TrackAdapter
+    private val historyList = mutableListOf<Track>()
+
     fun showError() {
         connectionErrorPlaceholder.visibility = View.VISIBLE
         nothingFoundPlaceholder.visibility = View.GONE
@@ -70,6 +78,20 @@ class SearchActivity : AppCompatActivity() {
         })
     }
 
+    fun updateHistoryVisibility() {
+        val history = searchHistory.getHistory()
+        historyList.clear()
+        historyList.addAll(history)
+        historyAdapter.notifyDataSetChanged()
+        val isHistoryVisible =
+            editText.hasFocus() && editText.text.isEmpty() && historyList.isNotEmpty()
+        if (isHistoryVisible) {
+            linearLayoutHistory.visibility = View.VISIBLE
+        } else {
+            linearLayoutHistory.visibility = View.GONE
+        }
+    }
+
     private var searchText: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,30 +102,43 @@ class SearchActivity : AppCompatActivity() {
         refreshButton = findViewById<Button>(R.id.refreshButton)
         nothingFoundPlaceholder = findViewById<LinearLayout>(R.id.nothingFoundPlaceholder)
         connectionErrorPlaceholder = findViewById<LinearLayout>(R.id.connectionErrorPlaceholder)
+        linearLayoutHistory = findViewById<LinearLayout>(R.id.linearLayoutHistory)
+        historyTracksRecyclerView = findViewById<RecyclerView>(R.id.historyTracksRecyclerView)
+        val historyClearButton = findViewById<Button>(R.id.historyClearButton)
         val backSearchButton = findViewById<ImageButton>(R.id.backSearch)
         val clearButton = findViewById<ImageView>(R.id.clearIcon)
-        val editText = findViewById<EditText>(R.id.searchEditText)
-        adapter = TrackAdapter(tracks)
-        recyclerView.adapter = adapter
-        recyclerView.layoutManager = LinearLayoutManager(this)
+        editText = findViewById<EditText>(R.id.searchEditText)
+        historyAdapter = TrackAdapter( historyList){}
 
-
+        historyTracksRecyclerView.adapter = historyAdapter
+        historyTracksRecyclerView.layoutManager = LinearLayoutManager(this)
         backSearchButton.setOnClickListener {
             finish()
         }
-
-
-
-        recyclerView.adapter = adapter
+        val prefs = getSharedPreferences("history_prefs", MODE_PRIVATE)
+        searchHistory = SearchHistory(prefs)
+        editText.setOnFocusChangeListener { _, hasFocus -> updateHistoryVisibility() }
         recyclerView.layoutManager = LinearLayoutManager(this)
-
+        historyClearButton.setOnClickListener {
+            searchHistory.clearHistory()
+            historyList.clear()
+            historyAdapter.notifyDataSetChanged()
+            linearLayoutHistory.visibility = View.GONE
+        }
+        adapter = TrackAdapter(tracks){ track ->
+            searchHistory.saveTrack(track)
+            updateHistoryVisibility()
+        }
+        recyclerView.adapter = adapter
         editText.doOnTextChanged { text, _, _, _ ->
             searchText = text.toString()
 
             if (text.isNullOrEmpty()) {
                 clearButton.visibility = View.GONE
+                updateHistoryVisibility()
             } else {
                 clearButton.visibility = View.VISIBLE
+                updateHistoryVisibility()
             }
         }
         editText.setOnEditorActionListener { _, actionId, _ ->
@@ -124,6 +159,7 @@ class SearchActivity : AppCompatActivity() {
             tracks.clear()
             adapter.notifyDataSetChanged()
             recyclerView.visibility = View.GONE
+            updateHistoryVisibility()
             connectionErrorPlaceholder.visibility = View.GONE
             nothingFoundPlaceholder.visibility = View.GONE
             editText.text.clear()

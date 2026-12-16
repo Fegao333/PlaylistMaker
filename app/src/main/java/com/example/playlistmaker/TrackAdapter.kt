@@ -13,7 +13,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class TrackAdapter(private val tracks: List<Track>) :
+class TrackAdapter(private val tracks: List<Track>, private val onClick: (Track) -> Unit) :
     RecyclerView.Adapter<TrackAdapter.TrackViewHolder>() {
     private val dateFormat by lazy { SimpleDateFormat("mm:ss", Locale.getDefault()) }
 
@@ -36,6 +36,9 @@ class TrackAdapter(private val tracks: List<Track>) :
 
     override fun onBindViewHolder(holder: TrackViewHolder, position: Int) {
         val track = tracks[position]
+        holder.itemView.setOnClickListener {
+            onClick(track)
+        }
         holder.trackName.text = track.trackName
         holder.artistName.text = track.artistName
         holder.trackTime.text = dateFormat.format(Date(track.trackTimeMillis))

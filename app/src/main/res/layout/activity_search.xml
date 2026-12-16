@@ -65,20 +65,45 @@
             app:tint="?attr/icon_color" />
     </FrameLayout>
 
+    <LinearLayout
+        android:id="@+id/linearLayoutHistory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:visibility="gone"
+        >
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_52dp"
+            android:gravity="center"
+            android:text="@string/history"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/text_size_19sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/historyTracksRecyclerView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/historyClearButton"
+            style="@style/RefreshButtonStyle"
+            android:text="@string/clearHistory"
+            />
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/tracksRecyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        />
 
     <LinearLayout
         android:id="@+id/nothingFoundPlaceholder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:visibility="gone">
+        style="@style/PlaceholderStyle">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -94,13 +119,7 @@
 
     <LinearLayout
         android:id="@+id/connectionErrorPlaceholder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:visibility="gone">
+        style="@style/PlaceholderStyle">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -118,13 +137,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/refreshButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/padding_24dp"
-            android:backgroundTint="?attr/colorOnPrimary"
-            android:text="@string/update"
-            android:textAllCaps="false"
-            android:textColor="?attr/colorPrimary"
-            app:cornerRadius="@dimen/radius_64dp" />
+            style="@style/RefreshButtonStyle"
+            android:text="@string/update" />
     </LinearLayout>
 </LinearLayout>
