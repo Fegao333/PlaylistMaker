@@ -9,19 +9,17 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        val mediaButton = findViewById<Button>(R.id.media)
         val settingsButton = findViewById<Button>(R.id.setting)
+        val searchButton = findViewById<Button>(R.id.search)
         settingsButton.setOnClickListener {
             val settingsIntent = Intent(this, SettingsActivity::class.java)
             startActivity(settingsIntent)
         }
-        val mediaButton = findViewById<Button>(R.id.media)
         mediaButton.setOnClickListener {
             val mediaIntent = Intent(this, MediaActivity::class.java)
             startActivity(mediaIntent)
         }
-
-        val searchButton = findViewById<Button>(R.id.search)
         searchButton.setOnClickListener {
             val searchIntent = Intent(this, SearchActivity::class.java)
             startActivity(searchIntent)

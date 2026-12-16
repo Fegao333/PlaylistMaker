@@ -14,4 +14,5 @@
     <dimen name="dimens_48dp">48dp</dimen>
     <dimen name="radius_64dp">64dp</dimen>
     <dimen name="dimen_102dp">102dp</dimen>
+    <dimen name="dimen_52dp">52dp</dimen>
 </resources>
